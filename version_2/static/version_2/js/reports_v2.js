@@ -336,7 +336,7 @@ function renderDashboardWithData(orderData) {
 	timelineChart
 		.width(document.getElementById("chart-timeline").parentElement.offsetWidth - 40)
 		.height(300)
-		.margins({ top: 10, right: 30, bottom: 95, left: 65 }) // Prevents Y-axis label overlap
+		.margins({ top: 10, right: 30, bottom: 120, left: 65 }) // Prevents Y-axis label overlap
 		.dimension(hourDim)
 		.group(timelineVolumeGroup)
 		// FIX: Using the raw numeric range limits natively
@@ -384,10 +384,10 @@ function renderDashboardWithData(orderData) {
         .attr("transform", (d) => {
             const xPos = leftMargin + chart.x()(new Date(d.midDate));
             // Translate to the anchor point first, then rotate -45 degrees
-            return `translate(${xPos}, ${yPos}) rotate(-45)`;
+            return `translate(${xPos}, ${yPos}) rotate(-90)`;
         })
         .attr("text-anchor", "end") // Aligns the end of the slanted text neatly under the date
-        .style("font-size", "11px")
+        .style("font-size", "10px")
         .style("font-weight", "600")
         .style("fill", "#2b5c8f");
 
@@ -401,7 +401,7 @@ function renderDashboardWithData(orderData) {
 			let currentLine = "";
 
 			words.forEach((word) => {
-				if ((currentLine + " " + word).trim().length > 14 && currentLine !== "") {
+				if ((currentLine + " " + word).trim().length > 18 && currentLine !== "") {
 					lines.push(currentLine);
 					currentLine = word;
 				} else {
